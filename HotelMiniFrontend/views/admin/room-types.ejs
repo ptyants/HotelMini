@@ -1,0 +1,706 @@
+<!-- views/admin/room-types.ejs -->
+
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<script>
+
+const currentUser  =
+    JSON.parse(
+        localStorage.getItem("user")
+    );
+
+if(
+    !currentUser  ||
+    (
+        currentUser .role !== "Admin" &&
+        currentUser .role !== "Staff"
+    )
+){
+    alert("Access denied");
+
+    window.location.href = "/";
+}
+
+</script>
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2 class="fw-bold">
+            Room Type Management
+        </h2>
+
+        <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#createModal"
+        >
+            Add Room Type
+        </button>
+
+    </div>
+
+    <div class="row" id="roomTypeList"></div>
+
+</div>
+
+<!-- CREATE MODAL -->
+
+<div class="modal fade" id="createModal">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Add Room Type</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    class="form-control mb-3"
+                    id="name"
+                    placeholder="Room Type Name"
+                >
+
+                <textarea
+                    class="form-control mb-3"
+                    id="description"
+                    placeholder="Description"
+                    rows="3"
+                ></textarea>
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="basePrice"
+                    placeholder="Base Price"
+                >
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="maxAdults"
+                    placeholder="Max Adults"
+                >
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="maxChildren"
+                    placeholder="Max Children"
+                >
+
+                <input
+                    type="file"
+                    class="form-control mb-3"
+                    id="thumbnailFile"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="createRoomType()"
+                >
+                    Save
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+
+<div class="modal fade" id="editModal">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Edit Room Type</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="editRoomTypeId"
+                >
+
+                <input
+                    class="form-control mb-3"
+                    id="editName"
+                    placeholder="Room Type Name"
+                >
+
+                <textarea
+                    class="form-control mb-3"
+                    id="editDescription"
+                    placeholder="Description"
+                    rows="3"
+                ></textarea>
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="editBasePrice"
+                    placeholder="Base Price"
+                >
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="editMaxAdults"
+                    placeholder="Max Adults"
+                >
+
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="editMaxChildren"
+                    placeholder="Max Children"
+                >
+
+                <img
+                    id="editPreview"
+                    src=""
+                    class="img-fluid rounded mb-3"
+                    style="
+                        width:100%;
+                        height:250px;
+                        object-fit:cover;
+                    "
+                >
+
+                <input
+                    type="file"
+                    class="form-control"
+                    id="editThumbnailFile"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="updateRoomType()"
+                >
+                    Update
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+<script src="/js/config.js"></script>
+
+<script>
+
+const API_URL =
+    API_BASE_URL || "https://localhost:7097/api";
+
+const token =
+    localStorage.getItem("token");
+
+// =====================================
+
+async function loadRoomTypes(){
+
+    try{
+
+        const response =
+            await fetch(
+                `${API_URL}/room-types`
+            );
+
+        const result =
+            await response.json();
+
+        const roomTypes =
+            result.data || result;
+
+        const container =
+            document.getElementById(
+                "roomTypeList"
+            );
+
+        container.innerHTML = "";
+
+        roomTypes.forEach(rt => {
+
+            container.innerHTML += `
+                <div class="col-lg-4 mb-4">
+
+                    <div class="
+                        card
+                        shadow-sm
+                        border-0
+                        h-100
+                    ">
+
+                        <img
+                            src="${
+                                rt.thumbnailUrl ||
+                                'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200'
+                            }"
+                            class="card-img-top"
+                            style="
+                                height:220px;
+                                object-fit:cover;
+                            "
+                        >
+
+                        <div class="card-body">
+
+                            <h4 class="fw-bold">
+                                ${rt.name}
+                            </h4>
+
+                            <p class="text-secondary">
+                                ${
+                                    rt.description || ""
+                                }
+                            </p>
+
+                            <div class="mb-2">
+                                Price:
+                                <strong>
+                                    ${Number(
+                                        rt.basePrice || 0
+                                    ).toLocaleString()} VNĐ
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Max Adults:
+                                ${rt.maxAdults}
+                            </div>
+
+                            <div class="mb-3">
+                                Max Children:
+                                ${rt.maxChildren}
+                            </div>
+
+                            <div class="d-flex gap-2">
+
+                                <button
+                                    class="btn btn-warning flex-fill"
+                                    onclick='openEditModal(${JSON.stringify(rt)})'
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    class="btn btn-danger flex-fill"
+                                    onclick="deleteRoomType(${rt.roomTypeId})"
+                                >
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        });
+
+    }
+    catch(err){
+
+        console.log(err);
+
+        alert("Cannot load room types");
+    }
+}
+
+// =====================================
+
+async function uploadImage(file){
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "image",
+        file
+    );
+
+    const response =
+        await fetch(
+            "http://localhost:3000/upload",
+            {
+                method:"POST",
+                body: formData
+            }
+        );
+
+    const result =
+        await response.json();
+
+    if(response.ok){
+
+        return result.imageUrl;
+    }
+
+    return "";
+}
+
+// =====================================
+
+async function createRoomType(){
+
+    try{
+
+        let thumbnailUrl = "";
+
+        const file =
+            document.getElementById(
+                "thumbnailFile"
+            ).files[0];
+
+        if(file){
+
+            thumbnailUrl =
+                await uploadImage(file);
+        }
+
+        const data = {
+
+            name:
+                document.getElementById(
+                    "name"
+                ).value,
+
+            description:
+                document.getElementById(
+                    "description"
+                ).value,
+
+            basePrice:
+                parseFloat(
+                    document.getElementById(
+                        "basePrice"
+                    ).value
+                ),
+
+            maxAdults:
+                parseInt(
+                    document.getElementById(
+                        "maxAdults"
+                    ).value
+                ),
+
+            maxChildren:
+                parseInt(
+                    document.getElementById(
+                        "maxChildren"
+                    ).value
+                ),
+
+            thumbnailUrl
+        };
+
+        const response =
+            await fetch(
+                `${API_URL}/room-types`,
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json",
+
+                        "Authorization":
+                            `Bearer ${token}`
+                    },
+
+                    body:
+                        JSON.stringify(data)
+                }
+            );
+
+        if(response.ok){
+
+            alert("Create success");
+
+            location.reload();
+
+        }else{
+
+            alert("Create failed");
+        }
+
+    }
+    catch(err){
+
+        console.log(err);
+
+        alert("Server error");
+    }
+}
+
+// =====================================
+
+function openEditModal(roomType){
+
+    document.getElementById(
+        "editRoomTypeId"
+    ).value =
+        roomType.roomTypeId;
+
+    document.getElementById(
+        "editName"
+    ).value =
+        roomType.name || "";
+
+    document.getElementById(
+        "editDescription"
+    ).value =
+        roomType.description || "";
+
+    document.getElementById(
+        "editBasePrice"
+    ).value =
+        roomType.basePrice || 0;
+
+    document.getElementById(
+        "editMaxAdults"
+    ).value =
+        roomType.maxAdults || 0;
+
+    document.getElementById(
+        "editMaxChildren"
+    ).value =
+        roomType.maxChildren || 0;
+
+    document.getElementById(
+        "editPreview"
+    ).src =
+        roomType.thumbnailUrl ||
+        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200";
+
+    const modal =
+        new bootstrap.Modal(
+            document.getElementById(
+                "editModal"
+            )
+        );
+
+    modal.show();
+}
+
+// =====================================
+
+async function updateRoomType(){
+
+    try{
+
+        let thumbnailUrl = "";
+
+        // =========================
+        // FILE
+        // =========================
+
+        const file =
+            document.getElementById(
+                "editThumbnailFile"
+            ).files[0];
+
+        // =========================
+        // UPLOAD S3
+        // =========================
+
+        if(file){
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "image",
+                file
+            );
+
+            const uploadResponse =
+                await fetch(
+                    "http://localhost:3000/upload",
+                    {
+                        method:"POST",
+                        body: formData
+                    }
+                );
+
+            const uploadResult =
+                await uploadResponse.json();
+
+            if(uploadResponse.ok){
+
+                thumbnailUrl =
+                    uploadResult.imageUrl;
+            }
+        }
+        else{
+
+            // giữ ảnh cũ
+            thumbnailUrl =
+                document.getElementById(
+                    "editPreview"
+                ).src;
+        }
+
+        // =========================
+        // UPDATE API
+        // =========================
+
+        const id =
+            document.getElementById(
+                "editRoomTypeId"
+            ).value;
+
+        const data = {
+
+            name:
+                document.getElementById(
+                    "editName"
+                ).value,
+
+            description:
+                document.getElementById(
+                    "editDescription"
+                ).value,
+
+            thumbnailUrl:
+                thumbnailUrl,
+
+            amenities: "",
+
+            basePrice:
+                parseFloat(
+                    document.getElementById(
+                        "editBasePrice"
+                    ).value
+                ),
+
+            maxAdults:
+                parseInt(
+                    document.getElementById(
+                        "editMaxAdults"
+                    ).value
+                ),
+
+            maxChildren:
+                parseInt(
+                    document.getElementById(
+                        "editMaxChildren"
+                    ).value
+                )
+        };
+
+        const response =
+            await fetch(
+                `${API_URL}/room-types/${id}`,
+                {
+                    method:"PUT",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json",
+
+                        "Authorization":
+                            `Bearer ${token}`
+                    },
+
+                    body:
+                        JSON.stringify(data)
+                }
+            );
+
+        if(response.ok){
+
+            alert("Update success");
+
+            location.reload();
+
+        }else{
+
+            alert("Update failed");
+        }
+
+    }
+    catch(err){
+
+        console.log(err);
+
+        alert("Server error");
+    }
+}
+
+// =====================================
+
+async function deleteRoomType(id){
+
+    if(!confirm("Delete room type?"))
+        return;
+
+    try{
+
+        const response =
+            await fetch(
+                `${API_URL}/room-types/${id}`,
+                {
+                    method:"DELETE",
+
+                    headers:{
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+        if(response.ok){
+
+            alert("Delete success");
+
+            loadRoomTypes();
+
+        }else{
+
+            alert("Delete failed");
+        }
+
+    }
+    catch(err){
+
+        console.log(err);
+
+        alert("Server error");
+    }
+}
+
+// =====================================
+
+loadRoomTypes();
+
+</script>

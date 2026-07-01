@@ -1,0 +1,225 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">
+        Booking Actions
+    </h2>
+
+    <!-- SEARCH -->
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="row g-2">
+
+                <div class="col-md-10">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="keyword"
+                        placeholder="Search booking code..."
+                    >
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        class="btn btn-primary w-100"
+                        onclick="searchBooking()"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Booking</th>
+                        <th>Customer</th>
+                        <th>Room</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th width="220">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+<script>
+
+const API_URL =
+    "https://localhost:7097/api";
+
+const token =
+    localStorage.getItem("token");
+
+// =====================
+// SEARCH
+// =====================
+
+async function searchBooking(){
+
+    const keyword =
+        document.getElementById(
+            "keyword"
+        ).value;
+
+    const response =
+        await fetch(
+            `${API_URL}/bookings/search?keyword=${keyword}`,
+            {
+                headers:{
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const result =
+        await response.json();
+
+    const data =
+        result.data || [];
+
+    let html = "";
+
+    data.forEach(item => {
+
+        html += `
+            <tr>
+
+                <td>
+                    ${item.bookingCode}
+                </td>
+
+                <td>
+                    ${item.customerName}
+                </td>
+
+                <td>
+                    ${item.roomCode}
+                </td>
+
+                <td>
+                    ${item.bookingStatus}
+                </td>
+
+                <td>
+                    ${Number(item.totalAmount)
+                        .toLocaleString()}
+                    VNĐ
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-success btn-sm"
+                        onclick="checkin(${item.bookingId})"
+                    >
+                        Check In
+                    </button>
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="checkout(${item.bookingId})"
+                    >
+                        Check Out
+                    </button>
+
+                </td>
+
+            </tr>
+        `;
+    });
+
+    document.getElementById(
+        "bookingTable"
+    ).innerHTML = html;
+}
+
+// =====================
+// CHECKIN
+// =====================
+
+async function checkin(bookingId){
+
+    const response =
+        await fetch(
+            `${API_URL}/checkin/${bookingId}`,
+            {
+                method:"PUT",
+
+                headers:{
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const result =
+        await response.json();
+
+    alert(result.message);
+
+    searchBooking();
+}
+
+// =====================
+// CHECKOUT
+// =====================
+
+async function checkout(bookingId){
+
+    const response =
+        await fetch(
+            `${API_URL}/checkout/${bookingId}`,
+            {
+                method:"PUT",
+
+                headers:{
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const result =
+        await response.json();
+
+    alert(result.message);
+
+    searchBooking();
+}
+
+</script>

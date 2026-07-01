@@ -1,0 +1,106 @@
+<%- include("partials/header") %>
+    <%- include("partials/navbar") %>
+
+        <div class="container py-5">
+
+            <div class="d-flex justify-content-between mb-4">
+
+                <h2 class="fw-bold">
+                    My Reviews
+                </h2>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                    Write Review
+                </button>
+
+            </div>
+
+            <div class="row" id="reviewList"></div>
+
+        </div>
+
+        <!-- MODAL -->
+
+        <div class="modal fade" id="reviewModal">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content border-0 shadow">
+
+                    <div class="modal-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            Send Review
+                        </h4>
+                        <div id="reviewError" class="alert alert-danger d-none"></div>
+
+                        <!-- RATING -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Rating
+                            </label>
+
+                            <div id="starRating" class="fs-2">
+
+                                <i class="fa-regular fa-star star" data-value="1"></i>
+
+                                <i class="fa-regular fa-star star" data-value="2"></i>
+
+                                <i class="fa-regular fa-star star" data-value="3"></i>
+
+                                <i class="fa-regular fa-star star" data-value="4"></i>
+
+                                <i class="fa-regular fa-star star" data-value="5"></i>
+
+                            </div>
+
+                            <input type="hidden" id="rating" value="5">
+
+                        </div>
+
+                        <!-- COMMENT -->
+
+                        <div class="mb-3">
+
+                            <textarea id="comment" class="form-control" rows="4" placeholder="Comment"></textarea>
+
+                        </div>
+
+                        <!-- IMAGE -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Upload Image
+                            </label>
+
+                            <input type="file" id="imageFile" class="form-control mb-3" accept="image/*">
+
+                        </div>
+
+                        <!-- PREVIEW -->
+
+                        <img id="previewImage" class="img-fluid rounded mb-3 d-none"
+                            style="max-height:200px;object-fit:cover">
+
+                        <button class="btn btn-primary w-100" onclick="submitReview()">
+                            Submit Review
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <%- include("partials/footer") %>
+
+            <script src="/js/config.js"></script>
+            <script src="/js/auth.js"></script>
+            <script src="/js/my-reviews.js"></script>
+
+            

@@ -1,0 +1,74 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<div class="container py-5">
+
+    <h1 class="fw-bold mb-4">
+        Admin Dashboard
+    </h1>
+
+    <div class="row">
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Users</h5>
+
+                    <h2 id="totalUsers">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Bookings</h5>
+
+                    <h2 id="totalBookings">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Revenue</h5>
+
+                    <h2 id="totalRevenue">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin-dashboard.js"></script>
+

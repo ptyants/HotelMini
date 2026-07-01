@@ -1,0 +1,188 @@
+<%- include("../partials/header") %>
+    <%- include("../partials/navbar") %>
+
+        <script>
+
+            const user =
+                JSON.parse(
+                    localStorage.getItem("user")
+                );
+
+            if (
+                !user ||
+                (
+                    user.role !== "Admin" &&
+                    user.role !== "Staff"
+                )
+            ) {
+                alert("Access denied");
+
+                window.location.href = "/";
+            }
+
+        </script>
+
+        <div class="container py-4">
+
+            <div class="d-flex justify-content-between mb-3">
+
+                <h2>
+                    Room Management
+                </h2>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+                    Add Room
+                </button>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Room Code</th>
+                                <th>Room Type</th>
+                                <th>Floor</th>
+                                <th>View</th>
+                                <th>Status</th>
+                                <th width="180">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="roomTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CREATE -->
+        <div class="modal fade" id="createModal">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5>Add Room</h5>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input class="form-control mb-2" placeholder="Room Code" id="roomCode">
+
+                        <select class="form-select mb-2" id="roomTypeId">
+                        </select>
+
+                        <input class="form-control mb-2" placeholder="Floor Number" id="floorNumber">
+
+                        <input class="form-control mb-2" placeholder="View Type" id="viewType">
+
+                        <select class="form-select" id="status">
+                            <option>
+                                Available
+                            </option>
+
+                            <option>
+                                Occupied
+                            </option>
+
+                            <option>
+                                Reserved
+                            </option>
+
+                            <option>
+                                Maintenance
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button class="btn btn-primary" onclick="createRoom()">
+                            Save
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- EDIT MODAL -->
+
+        <div class="modal fade" id="editModal">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5>Edit Room</h5>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="editRoomId">
+
+                        <input class="form-control mb-2" placeholder="Room Code" id="editRoomCode">
+
+                        <select class="form-select mb-2" id="editRoomTypeId">
+                        </select>
+
+                        <input class="form-control mb-2" placeholder="Floor Number" id="editFloorNumber">
+
+                        <input class="form-control mb-2" placeholder="View Type" id="editViewType">
+
+                        <select class="form-select" id="editStatus">
+                            <option>
+                                Available
+                            </option>
+
+                            <option>
+                                Occupied
+                            </option>
+
+                            <option>
+                                Reserved
+                            </option>
+
+                            <option>
+                                Maintenance
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button class="btn btn-primary" onclick="updateRoom()">
+                            Update
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <%- include("../partials/footer") %>
+            <script src="/js/config.js"></script>
+            <script src="/js/auth.js"></script>
+            <script src="/js/rooms.js"></script>

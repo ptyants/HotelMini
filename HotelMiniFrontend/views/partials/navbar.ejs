@@ -1,0 +1,411 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+
+    <div class="container">
+
+        <!-- LOGO -->
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/"
+        >
+            HotelMini
+        </a>
+
+        <!-- TOGGLE -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#nav"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+
+        <div
+            class="collapse navbar-collapse"
+            id="nav"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <!-- PUBLIC -->
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/rooms"
+                    >
+                        Rooms
+                    </a>
+                </li>
+
+                <!-- CUSTOMER MENU -->
+
+                <li
+                    class="nav-item dropdown customer-only"
+                    style="display:none"
+                >
+
+                    <a
+                        class="nav-link dropdown-toggle"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                    >
+                        My Account
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/profile"
+                            >
+                                Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/booking-create"
+                            >
+                                Book Room
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/my-bookings"
+                            >
+                                My Bookings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/my-payments"
+                            >
+                                Payments
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/my-reviews"
+                            >
+                                Reviews
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- ADMIN MENU -->
+
+                <li
+                    class="nav-item dropdown admin-only"
+                    style="display:none"
+                >
+
+                    <a
+                        class="nav-link dropdown-toggle"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                    >
+                        Admin Panel
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/dashboard"
+                            >
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/room-types"
+                            >
+                                Rooms Types
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/rooms"
+                            >
+                                Rooms
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/bookings"
+                            >
+                                Bookings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/booking-actions"
+                            >
+                                Check In / Out
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/payments"
+                            >
+                                Payments
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/users"
+                            >
+                                Users
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/admin/reviews"
+                            >
+                                Reviews
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- GUEST -->
+
+                <li class="nav-item guest-only">
+                    <a
+                        class="nav-link"
+                        href="/login"
+                    >
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item guest-only">
+                    <a
+                        class="btn btn-primary ms-lg-2"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+                </li>
+
+                <!-- USER INFO -->
+
+                <li
+                    class="nav-item dropdown user-only ms-lg-3"
+                    style="display:none"
+                >
+
+                    <a
+                        class="nav-link dropdown-toggle d-flex align-items-center"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                    >
+
+                        <img
+                            id="navAvatar"
+                            src="https://cdn.vectorstock.com/i/500p/66/13/default-avatar-profile-icon-social-media-user-vector-49816613.jpg"
+                            width="36"
+                            height="36"
+                            class="rounded-circle me-2"
+                            style="object-fit:cover"
+                        >
+
+                        <span id="navUserName">
+                            User
+                        </span>
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="/profile"
+                            >
+                                My Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <button
+                                class="dropdown-item text-danger"
+                                onclick="logout()"
+                            >
+                                Logout
+                            </button>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<script>
+
+    const user =
+        JSON.parse(
+            localStorage.getItem("user")
+        );
+
+    // =========================
+    // SHOW USER INFO
+    // =========================
+
+    if(user){
+
+        document
+            .getElementById("navUserName")
+            .innerText =
+                user.fullName || "User";
+
+        // FIX AVATAR
+        const avatar =
+            document.getElementById(
+                "navAvatar"
+            );
+
+        avatar.src =
+            (
+                user.avatarUrl &&
+                user.avatarUrl.trim() !== ""
+            )
+            ?
+            user.avatarUrl
+            :
+            "https://cdn.vectorstock.com/i/500p/66/13/default-avatar-profile-icon-social-media-user-vector-49816613.jpg";
+
+        // nếu hình lỗi thì fallback
+        avatar.onerror = function(){
+
+            this.src =
+                "https://cdn.vectorstock.com/i/500p/66/13/default-avatar-profile-icon-social-media-user-vector-49816613.jpg";
+        };
+    }
+
+    // =========================
+    // CUSTOMER
+    // =========================
+
+    if(
+        user &&
+        user.role === "Customer"
+    ){
+
+        document
+            .querySelectorAll(".customer-only")
+            .forEach(x => {
+                x.style.display = "block";
+            });
+
+        document
+            .querySelectorAll(".user-only")
+            .forEach(x => {
+                x.style.display = "block";
+            });
+
+        document
+            .querySelectorAll(".guest-only")
+            .forEach(x => {
+                x.style.display = "none";
+            });
+    }
+
+    // =========================
+    // ADMIN / STAFF
+    // =========================
+
+    if(
+        user &&
+        (
+            user.role === "Admin" ||
+            user.role === "Staff"
+        )
+    ){
+
+        document
+            .querySelectorAll(".admin-only")
+            .forEach(x => {
+                x.style.display = "block";
+            });
+
+        document
+            .querySelectorAll(".user-only")
+            .forEach(x => {
+                x.style.display = "block";
+            });
+
+        document
+            .querySelectorAll(".guest-only")
+            .forEach(x => {
+                x.style.display = "none";
+            });
+    }
+
+    // =========================
+    // LOGOUT
+    // =========================
+
+    function logout(){
+
+        localStorage.removeItem("token");
+
+        localStorage.removeItem("user");
+
+        window.location.href =
+            "/login";
+    }
+
+</script>

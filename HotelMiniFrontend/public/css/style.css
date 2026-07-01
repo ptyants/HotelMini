@@ -1,0 +1,35 @@
+body{
+    background:#f5f7fb;
+    font-family:Arial;
+}
+
+.card{
+    border:none;
+    border-radius:16px;
+}
+
+.table th{
+    background:#111827;
+    color:white;
+}
+
+.navbar{
+    padding:14px 0;
+}
+
+.btn-primary{
+    border:none;
+    background:#2563eb;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+.sidebar-link{
+    text-decoration:none;
+}
+
+img{
+    object-fit:cover;
+}

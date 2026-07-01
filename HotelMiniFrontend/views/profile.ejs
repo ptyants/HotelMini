@@ -1,0 +1,308 @@
+<%- include("partials/header") %>
+    <%- include("partials/navbar") %>
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+                            <h2 class="fw-bold mb-4">
+                                My Profile
+                            </h2>
+
+                            <form id="profileForm">
+
+                                <!-- AVATAR -->
+
+                                <div class="text-center mb-4">
+
+                                    <img id="avatarPreview" src="https://i.pravatar.cc/300" width="120" height="120"
+                                        class="rounded-circle shadow" style="
+                                    object-fit:cover;
+                                    width:120px;
+                                    height:120px;
+                                ">
+
+                                </div>
+
+                                <!-- UPLOAD -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Upload Avatar
+                                    </label>
+
+                                    <input type="file" id="avatarFile" class="form-control" accept="image/*">
+
+                                </div>
+
+                                <!-- FULLNAME -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Full Name
+                                    </label>
+
+                                    <input type="text" class="form-control" id="fullName">
+
+                                </div>
+
+                                <!-- EMAIL -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email
+                                    </label>
+
+                                    <input type="email" class="form-control" id="email" readonly>
+
+                                </div>
+
+                                <!-- PHONE -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Phone
+                                    </label>
+
+                                    <input type="text" class="form-control" id="phone">
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Update Profile
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <%- include("partials/footer") %>
+
+            <script src="/js/config.js"></script>
+
+            <script>
+
+                const API_URL =
+                    API_BASE_URL || "https://localhost:7097/api";
+
+                const token =
+                    localStorage.getItem("token");
+
+                let uploadedAvatarUrl = "";
+
+                // =========================
+                // LOAD PROFILE
+                // =========================
+
+                async function loadProfile() {
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/users/me`,
+                                {
+                                    headers: {
+                                        "Authorization":
+                                            `Bearer ${token}`
+                                    }
+                                }
+                            );
+
+                        const user =
+                            await response.json();
+
+                        console.log(user);
+
+                        document.getElementById(
+                            "fullName"
+                        ).value =
+                            user.fullName || "";
+
+                        document.getElementById(
+                            "email"
+                        ).value =
+                            user.email || "";
+
+                        document.getElementById(
+                            "phone"
+                        ).value =
+                            user.phone || "";
+
+                        uploadedAvatarUrl =
+                            user.avatarUrl || "";
+
+                        document.getElementById(
+                            "avatarPreview"
+                        ).src =
+                            uploadedAvatarUrl ||
+                            "https://i.pravatar.cc/300";
+
+                    } catch (err) {
+
+                        console.log(err);
+
+                        alert("Cannot load profile");
+                    }
+                }
+
+                // =========================
+                // PREVIEW IMAGE
+                // =========================
+
+                document
+                    .getElementById("avatarFile")
+                    .addEventListener(
+                        "change",
+                        function (e) {
+
+                            const file =
+                                e.target.files[0];
+
+                            if (!file) return;
+
+                            const image =
+                                document.getElementById(
+                                    "avatarPreview"
+                                );
+
+                            image.src =
+                                URL.createObjectURL(file);
+                        }
+                    );
+
+                // =========================
+                // UPDATE PROFILE
+                // =========================
+
+                document
+                    .getElementById("profileForm")
+                    .addEventListener(
+                        "submit",
+                        async function (e) {
+
+                            e.preventDefault();
+
+                            try {
+
+                                // =====================
+                                // UPLOAD IMAGE TO S3
+                                // =====================
+
+                                const file =
+                                    document.getElementById(
+                                        "avatarFile"
+                                    ).files[0];
+
+                                if (file) {
+
+                                    const formData =
+                                        new FormData();
+
+                                    formData.append(
+                                        "image",
+                                        file
+                                    );
+
+                                    const uploadResponse =
+                                        await fetch(
+                                            "http://localhost:3000/upload",
+                                            {
+                                                method: "POST",
+                                                body: formData
+                                            }
+                                        );
+
+                                    const uploadResult =
+                                        await uploadResponse.json();
+
+                                    if (uploadResponse.ok) {
+
+                                        uploadedAvatarUrl =
+                                            uploadResult.imageUrl;
+                                    }
+                                }
+
+                                // =====================
+                                // UPDATE PROFILE API
+                                // =====================
+
+                                const response =
+                                    await fetch(
+                                        `${API_URL}/users/update-profile`,
+                                        {
+                                            method: "PUT",
+
+                                            headers: {
+                                                "Content-Type":
+                                                    "application/json",
+
+                                                "Authorization":
+                                                    `Bearer ${token}`
+                                            },
+
+                                            body: JSON.stringify({
+
+                                                fullName:
+                                                    document.getElementById(
+                                                        "fullName"
+                                                    ).value,
+
+                                                phone:
+                                                    document.getElementById(
+                                                        "phone"
+                                                    ).value,
+
+                                                avatarUrl:
+                                                    uploadedAvatarUrl
+                                            })
+                                        }
+                                    );
+
+                                const result =
+                                    await response.json();
+
+                                if (response.ok) {
+
+                                    alert("Update success");
+
+                                    loadProfile();
+
+                                } else {
+
+                                    alert(
+                                        result.message ||
+                                        "Update failed"
+                                    );
+                                }
+
+                            } catch (err) {
+
+                                console.log(err);
+
+                                alert("Server error");
+                            }
+                        }
+                    );
+
+                loadProfile();
+
+            </script>

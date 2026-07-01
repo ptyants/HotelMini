@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+
+    <title>Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="flex">
+
+    <aside class="w-64 bg-slate-900 min-h-screen text-white p-5">
+
+        <h2 class="text-3xl font-bold mb-8">
+            HotelMini
+        </h2>
+
+        <ul class="space-y-3">
+
+            <li>
+                <a href="/dashboard">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="/rooms">Rooms</a>
+            </li>
+
+            <li>
+                <a href="/bookings">Bookings</a>
+            </li>
+
+            <li>
+                <a href="/payments">Payments</a>
+            </li>
+
+            <li>
+                <a href="/users">Users</a>
+            </li>
+
+            <li>
+                <a href="/reviews">Reviews</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <main class="flex-1 p-8">
+
+        <div class="grid grid-cols-4 gap-6">
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+                <h3 class="text-xl">Rooms</h3>
+                <p id="roomCount" class="text-4xl font-bold mt-3">0</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+                <h3 class="text-xl">Bookings</h3>
+                <p id="bookingCount" class="text-4xl font-bold mt-3">0</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+                <h3 class="text-xl">Payments</h3>
+                <p id="paymentCount" class="text-4xl font-bold mt-3">0</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+                <h3 class="text-xl">Users</h3>
+                <p id="userCount" class="text-4xl font-bold mt-3">0</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+
+<script>
+
+async function loadDashboard(){
+
+    const rooms =
+        await fetch(API_BASE_URL + "/api/rooms")
+        .then(r => r.json());
+
+    const bookings =
+        await fetch(API_BASE_URL + "/api/admin/bookings",{
+            headers: authHeader()
+        }).then(r => r.json());
+
+    const payments =
+        await fetch(API_BASE_URL + "/api/payments",{
+            headers: authHeader()
+        }).then(r => r.json());
+
+    const users =
+        await fetch(API_BASE_URL + "/api/admin/users",{
+            headers: authHeader()
+        }).then(r => r.json());
+
+    document.getElementById("roomCount")
+        .innerText = rooms.length;
+
+    document.getElementById("bookingCount")
+        .innerText = bookings.length;
+
+    document.getElementById("paymentCount")
+        .innerText = payments.length;
+
+    document.getElementById("userCount")
+        .innerText = users.length;
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

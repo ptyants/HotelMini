@@ -1,0 +1,42 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<div class="container py-4">
+
+    <h2 class="mb-3">
+        Bookings
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Booking Code</th>
+                        <th>Customer</th>
+                        <th>Room</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable"></tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/bookings.js"></script>
+
+<%- include("../partials/footer") %>
+

@@ -1,0 +1,653 @@
+<!-- booking-create.ejs -->
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="
+                            bg-warning
+                            rounded-circle
+                            d-flex
+                            align-items-center
+                            justify-content-center
+                            me-3
+                        "
+                        style="
+                            width:60px;
+                            height:60px;
+                        ">
+                            <i class="
+                                bi bi-calendar-check
+                                fs-3
+                                text-dark
+                            "></i>
+                        </div>
+
+                        <div>
+
+                            <h2 class="fw-bold mb-1">
+                                Book Your Room
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Choose room type and dates
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="bookingForm">
+
+                        <!-- ROOM TYPE -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Room Type
+                            </label>
+
+                            <select
+                                id="roomTypeId"
+                                class="form-select form-select-lg"
+                                required
+                            >
+                                <option value="">
+                                    Select room type
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <!-- INFO -->
+                        <div
+                            class="
+                                alert
+                                alert-warning
+                                rounded-4
+                                border-0
+                                mb-4
+                            "
+                        >
+
+                            <div class="d-flex">
+
+                                <i class="
+                                    bi bi-info-circle-fill
+                                    fs-4
+                                    me-3
+                                "></i>
+
+                                <div>
+
+                                    <strong>
+                                        Auto room assignment
+                                    </strong>
+
+                                    <div class="small mt-1">
+
+                                        System will automatically
+                                        assign the nearest available
+                                        room for your booking.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- DATES -->
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Check In
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="checkInDate"
+                                    class="form-control form-control-lg"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Check Out
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="checkOutDate"
+                                    class="form-control form-control-lg"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- GUEST -->
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Adults
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="adults"
+                                    class="form-control"
+                                    value="1"
+                                    min="1"
+                                >
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Children
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="children"
+                                    class="form-control"
+                                    value="0"
+                                    min="0"
+                                >
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Guests
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="guestCount"
+                                    class="form-control"
+                                    value="1"
+                                    min="1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- PRICE -->
+                        <div
+                            class="
+                                bg-dark
+                                text-white
+                                rounded-4
+                                p-4
+                                mb-4
+                            "
+                        >
+
+                            <div class="
+                                d-flex
+                                justify-content-between
+                                align-items-center
+                            ">
+
+                                <div>
+
+                                    <div class="text-light">
+                                        Estimated Total
+                                    </div>
+
+                                    <div
+                                        class="
+                                            fs-2
+                                            fw-bold
+                                            text-warning
+                                        "
+                                        id="totalAmountText"
+                                    >
+                                        0 VNĐ
+                                    </div>
+
+                                </div>
+
+                                <i class="
+                                    bi bi-cash-stack
+                                    text-warning
+                                    fs-1
+                                "></i>
+
+                            </div>
+
+                        </div>
+
+                        <!-- NOTE -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Note
+                            </label>
+
+                            <textarea
+                                id="note"
+                                class="form-control"
+                                rows="4"
+                                placeholder="
+Special request...
+                                "
+                            ></textarea>
+
+                        </div>
+
+                        <button
+                            class="
+                                btn
+                                btn-warning
+                                btn-lg
+                                w-100
+                                rounded-pill
+                                fw-bold
+                            "
+                        >
+                            <i class="
+                                bi bi-check-circle-fill
+                                me-2
+                            "></i>
+
+                            Create Booking
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("partials/footer") %>
+
+<script>
+
+const API_URL =
+    "https://localhost:7097/api";
+
+const token =
+    localStorage.getItem("token");
+
+const currentUser =
+    JSON.parse(
+        localStorage.getItem("user")
+    );
+
+// =======================
+// AUTH
+// =======================
+
+if(!token || !currentUser){
+
+    alert("Please login");
+
+    window.location.href =
+        "/login";
+}
+
+if(
+    currentUser.role === "Admin" ||
+    currentUser.role === "Staff"
+){
+    alert(
+        "Admin/Staff cannot create booking"
+    );
+
+    window.location.href = "/";
+}
+
+// =======================
+
+let roomTypes = [];
+
+let selectedRoomType = null;
+
+// =======================
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const roomTypeQuery =
+    params.get("roomTypeId");
+
+// =======================
+// LOAD ROOM TYPES
+// =======================
+
+async function loadRoomTypes(){
+
+    try{
+
+        const response =
+            await fetch(
+                `${API_URL}/room-types`
+            );
+
+        roomTypes =
+            await response.json();
+
+        const select =
+            document.getElementById(
+                "roomTypeId"
+            );
+
+        roomTypes.forEach(rt => {
+
+            select.innerHTML += `
+                <option value="${rt.roomTypeId}">
+                    ${rt.name}
+                    -
+                    ${Number(
+                        rt.basePrice
+                    ).toLocaleString()} VNĐ
+                </option>
+            `;
+        });
+
+        if(roomTypeQuery){
+
+            select.value =
+                roomTypeQuery;
+
+            selectedRoomType =
+                roomTypes.find(
+                    x =>
+                        x.roomTypeId ==
+                        roomTypeQuery
+                );
+
+            calculateTotal();
+        }
+
+    }
+    catch(err){
+
+        console.log(err);
+
+        alert(
+            "Cannot load room types"
+        );
+    }
+}
+
+// =======================
+
+document
+.getElementById("roomTypeId")
+.addEventListener("change", function(){
+
+    selectedRoomType =
+        roomTypes.find(
+            x => x.roomTypeId == this.value
+        );
+
+    calculateTotal();
+});
+
+// =======================
+
+document
+.getElementById("checkInDate")
+.addEventListener(
+    "change",
+    calculateTotal
+);
+
+document
+.getElementById("checkOutDate")
+.addEventListener(
+    "change",
+    calculateTotal
+);
+
+// =======================
+// TOTAL
+// =======================
+
+function calculateTotal(){
+
+    if(!selectedRoomType)
+        return;
+
+    const checkInValue =
+        document.getElementById(
+            "checkInDate"
+        ).value;
+
+    const checkOutValue =
+        document.getElementById(
+            "checkOutDate"
+        ).value;
+
+    if(
+        !checkInValue ||
+        !checkOutValue
+    ){
+        return;
+    }
+
+    const checkIn =
+        new Date(checkInValue);
+
+    const checkOut =
+        new Date(checkOutValue);
+
+    const nights =
+        (checkOut - checkIn)
+        / (1000 * 60 * 60 * 24);
+
+    if(nights <= 0){
+
+        document.getElementById(
+            "totalAmountText"
+        ).innerText =
+            "0 VNĐ";
+
+        return;
+    }
+
+    const total =
+        nights *
+        selectedRoomType.basePrice;
+
+    document.getElementById(
+        "totalAmountText"
+    ).innerText =
+        total.toLocaleString()
+        + " VNĐ";
+}
+
+// =======================
+// SUBMIT
+// =======================
+
+document
+.getElementById("bookingForm")
+.addEventListener(
+    "submit",
+    async function(e){
+
+        e.preventDefault();
+
+        if(!selectedRoomType){
+
+            alert(
+                "Please select room type"
+            );
+
+            return;
+        }
+
+        const checkIn =
+            new Date(
+                document.getElementById(
+                    "checkInDate"
+                ).value
+            );
+
+        const checkOut =
+            new Date(
+                document.getElementById(
+                    "checkOutDate"
+                ).value
+            );
+
+        const nights =
+            (checkOut - checkIn)
+            / (1000 * 60 * 60 * 24);
+
+        if(nights <= 0){
+
+            alert(
+                "Invalid check out date"
+            );
+
+            return;
+        }
+
+        const total =
+            nights *
+            selectedRoomType.basePrice;
+
+        const data = {
+
+            bookingCode:
+                "BK" + Date.now(),
+
+            // chỉ gửi room type
+            roomTypeId:
+                parseInt(
+                    document.getElementById(
+                        "roomTypeId"
+                    ).value
+                ),
+
+            checkInDate:
+                document.getElementById(
+                    "checkInDate"
+                ).value,
+
+            checkOutDate:
+                document.getElementById(
+                    "checkOutDate"
+                ).value,
+
+            adults:
+                parseInt(
+                    document.getElementById(
+                        "adults"
+                    ).value
+                ),
+
+            children:
+                parseInt(
+                    document.getElementById(
+                        "children"
+                    ).value
+                ),
+
+            guestCount:
+                parseInt(
+                    document.getElementById(
+                        "guestCount"
+                    ).value
+                ),
+
+            totalAmount:
+                total,
+
+            note:
+                document.getElementById(
+                    "note"
+                ).value
+        };
+
+        try{
+
+            const response =
+                await fetch(
+                    `${API_URL}/bookings`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+                        },
+
+                        body:
+                            JSON.stringify(data)
+                    }
+                );
+
+            const result =
+                await response.json();
+
+            if(response.ok){
+
+                alert(
+                    "Booking success"
+                );
+
+                window.location.href =
+                    "/my-bookings";
+
+            }else{
+
+                alert(
+                    result.message ||
+                    "Booking failed"
+                );
+            }
+
+        }
+        catch(err){
+
+            console.log(err);
+
+            alert("Server error");
+        }
+    }
+);
+
+// =======================
+
+loadRoomTypes();
+
+</script>

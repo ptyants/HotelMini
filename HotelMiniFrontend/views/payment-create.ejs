@@ -1,0 +1,212 @@
+<%- include("partials/header") %>
+    <%- include("partials/navbar") %>
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-6">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body p-4">
+
+                            <h2 class="fw-bold mb-4">
+                                Payment
+                            </h2>
+
+                            <form id="paymentForm">
+
+                                <!-- BOOKING CODE -->
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Booking Code
+                                    </label>
+
+                                    <input type="text" class="form-control" id="bookingCode" readonly>
+
+                                </div>
+
+                                <!-- AMOUNT -->
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Total Amount
+                                    </label>
+
+                                    <input type="text" class="form-control" id="amountText" readonly>
+
+                                </div>
+
+                                <!-- PROVIDER -->
+                                <div class="mb-4">
+
+                                    <label class="form-label">
+                                        Payment Provider
+                                    </label>
+
+                                    <select class="form-select" id="provider">
+                                        <option value="VNPay">
+                                            VNPay
+                                        </option>
+                                        <option value="Momo">
+                                            Momo
+                                        </option>
+                                        <option value="Banking">
+                                            Banking
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <button class="btn btn-success w-100">
+                                    Pay Now
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <%- include("partials/footer") %>
+
+            <script>
+
+                const API_URL =
+                    "https://localhost:7097/api";
+
+                const token =
+                    localStorage.getItem("token");
+
+                // =======================
+                // GET QUERY PARAMS
+                // =======================
+
+                const params =
+                    new URLSearchParams(
+                        window.location.search
+                    );
+
+                const bookingId =
+                    params.get("bookingId");
+
+                const bookingCode =
+                    params.get("bookingCode");
+
+                const amount =
+                    params.get("amount");
+
+                // =======================
+                // RENDER UI
+                // =======================
+
+                document.getElementById(
+                    "bookingCode"
+                ).value =
+                    bookingCode || "";
+
+                document.getElementById(
+                    "amountText"
+                ).value =
+                    Number(amount || 0)
+                        .toLocaleString()
+                    + " VNĐ";
+
+                // =======================
+                // SUBMIT
+                // =======================
+
+                document
+                    .getElementById("paymentForm")
+                    .addEventListener(
+                        "submit",
+                        async function (e) {
+
+                            e.preventDefault();
+
+                            const data = {
+
+                                bookingId:
+                                    parseInt(bookingId),
+
+                                amount:
+                                    parseFloat(amount),
+
+                                provider:
+                                    document.getElementById(
+                                        "provider"
+                                    ).value,
+
+                                paymentMethod:
+                                    document.getElementById(
+                                        "provider"
+                                    ).value,
+
+                                transactionCode:
+                                    "TRX" + Date.now(),
+
+                                paymentStatus:
+                                    "Paid"
+                            };
+
+                            try {
+
+                                const response =
+                                    await fetch(
+                                        `${API_URL}/payments`,
+                                        {
+                                            method: "POST",
+
+                                            headers: {
+                                                "Content-Type":
+                                                    "application/json",
+
+                                                "Authorization":
+                                                    `Bearer ${token}`
+                                            },
+
+                                            body:
+                                                JSON.stringify(data)
+                                        }
+                                    );
+
+                                const result =
+                                    await response.json();
+
+                                if (response.ok) {
+
+                                    alert(
+                                        "Payment success"
+                                    );
+
+                                    window.location.href =
+                                        "/my-payments";
+
+                                } else {
+
+                                    alert(
+                                        result.message ||
+                                        "Payment failed"
+                                    );
+                                }
+
+                            }
+                            catch (err) {
+
+                                console.log(err);
+
+                                alert("Server error");
+                            }
+                        }
+                    );
+
+            </script>

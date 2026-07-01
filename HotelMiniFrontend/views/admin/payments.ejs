@@ -1,0 +1,38 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<div class="container py-4">
+
+    <h2 class="mb-3">
+        Payments
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Booking ID</th>
+                        <th>Amount</th>
+                        <th>Provider</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentTable"></tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/payments.js"></script>
+
+<%- include("../partials/footer") %>
